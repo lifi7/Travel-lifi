@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Starter Page - Arsha Bootstrap Template</title>
+    <title>Riwayat Pemesanan</title>
     <meta name="description" content="">
     <meta name="keywords" content="">
 
@@ -25,6 +25,7 @@
     <link href="assets/vendor/aos/aos.css" rel="stylesheet">
     <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
     <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <!-- Main CSS File -->
     <link href="assets/css/main.css" rel="stylesheet">
@@ -44,14 +45,14 @@
         <x-header />
     </header>
 
-    <main class="main">
+    <main class="main pt-5">
 
         <!-- Page Title -->
         <div class="page-title" data-aos="fade">
             <div class="container">
                 <nav class="breadcrumbs">
                     <ol>
-                        <li><a href="index.html">Home</a></li>
+                        <li><a href="{{route('home')}}">Home</a></li>
                         <li class="current">Riwayat Pemesanan</li>
                     </ol>
                 </nav>
@@ -59,52 +60,149 @@
             </div>
         </div><!-- End Page Title -->
 
-        <!-- Team Section -->
-        <section id="team" class="team section">
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Riwayat Pesanan</h2>
+            <p>Riwayat Pesanan dan Tiket Anda
+            <p>
+        </div><!-- End Section Title -->
 
-            <!-- Section Title -->
-            <div class="container section-title" data-aos="fade-up">
-                <h2>Riwayat Pesanan</h2>
-                <p>Riwayat Pesanan dan Tiket Anda
-                <p>
-            </div><!-- End Section Title -->
-
+        <div class="container">
             <div class="container">
-
-                <div class="row gy-4">
-
-                    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-                        <div class="team-member d-flex align-items-start"
-                            onclick="window.location.href='riwayatpemesanantravel' " style="cursor: pointer;">
-                            <div class="pic"><img src="assets/img/team/team-1.jpg?v=2" class="img-fluid"
-                                    alt=""></div>
-                            <div class="member-info">
-                                <h4>Travel</h4>
-                                <p>Layanan travel kami menyediakan transportasi antar-jemput dengan armada yang nyaman,
-                                    siap mengantar Anda dengan aman.</p>
-                            </div>
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <!-- Tabel untuk Travel -->
+                        <!-- Tabel untuk Travel -->
+                        <div class="table-responsive">
+                            <h4>Riwayat Pesanan Travel</h4>
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">Pesanan_id</th>
+                                        <th scope="col">Tanggal Keberangkatan</th>
+                                        <th scope="col">Rute</th>
+                                        <th scope="col">Jam</th>
+                                        <th scope="col">Total Harga</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col" class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($pesanans as $pemesanan)
+                                        @if ($pemesanan->barang == null)
+                                            <!-- Cek jika pesanan tidak terkait dengan barang -->
+                                            <tr>
+                                                <td>{{ $pemesanan->pesanan_id }}</td>
+                                                <td>{{ \Carbon\Carbon::parse($pemesanan->waktu_keberangkatan)->translatedFormat('d M Y') }}
+                                                </td>
+                                                <td>{{ $pemesanan->keberangkatan }} - {{ $pemesanan->tujuan }}</td>
+                                                <td>{{ \Carbon\Carbon::parse($pemesanan->waktu_keberangkatan)->format('H:i') }}
+                                                </td>
+                                                <td>Rp {{ number_format($pemesanan->total_harga, 0, ',', '.') }}</td>
+                                                <td>
+                                                    <span
+                                                        class="badge 
+                                                    @if ($pemesanan->payment_status == 'pending') bg-primary
+                                                    @elseif($pemesanan->payment_status == 'paid') bg-success
+                                                    @elseif($pemesanan->payment_status == 'failed') bg-danger @endif">
+                                                        {{ ucfirst($pemesanan->payment_status) }}
+                                                    </span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="d-flex justify-content-center flex-wrap gap-1">
+                                                        <a href="{{ route('invoice.show', $pemesanan->pesanan_id) }}"
+                                                            class="btn btn-outline-primary btn-lg px-2 py-2">
+                                                            <i class="fas fa-print"></i>
+                                                        </a>
+                                                        <form onsubmit="return confirm('Apakah Anda Yakin ?');"
+                                                            action="{{ route('pesanan.destroy', $pemesanan->pesanan_id) }}"
+                                                            method="POST">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit"
+                                                                class="btn btn-outline-danger btn-lg px-2 py-2">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
-                    </div><!-- End Team Member -->
 
-                    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-                        <div class="team-member d-flex align-items-start">
-                            <div class="pic"><img src="assets/img/team/team-2.jpg?v=2" class="img-fluid"
-                                    alt=""></div>
-                            <div class="member-info">
-                                <h4>Kirim Paket/Barang</h4>
-                                <p>Kami juga melayani pengiriman paket. Layanan ini memastikan paket Anda sampai tujuan
-                                    dengan cepat, aman, dan terpercaya.</p>
-                            </div>
+                        <!-- Tabel untuk Paket -->
+                        <div class="table-responsive">
+                            <h4>Riwayat Pesanan Paket</h4>
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">Pesanan_id</th>
+                                        <th scope="col">Tanggal Keberangkatan</th>
+                                        <th scope="col">Pengirim</th>
+                                        <th scope="col">Penerima</th>
+                                        <th scope="col">Ukuran Paket</th>
+                                        <th scope="col">Total Harga</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col" class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($pesanans as $pemesanan)
+                                        @if ($pemesanan->barang != null)
+                                            <!-- Cek jika pesanan terkait dengan barang -->
+                                            <tr>
+                                                <td>{{ $pemesanan->pesanan_id }}</td>
+                                                <td>{{ \Carbon\Carbon::parse($pemesanan->waktu_keberangkatan)->translatedFormat('d M Y') }}
+                                                </td>
+                                                <td>{{ $pemesanan->barang->nama_pengirim }}</td>
+                                                <td>{{ $pemesanan->barang->nama_penerima }}</td>
+                                                <td>{{ $pemesanan->barang->ukuran_paket }}</td>
+                                                <td>Rp {{ number_format($pemesanan->total_harga, 0, ',', '.') }}</td>
+                                                <td>
+                                                    <span
+                                                        class="badge 
+                                @if ($pemesanan->payment_status == 'pending') bg-primary
+                                @elseif($pemesanan->payment_status == 'paid') bg-success
+                                @elseif($pemesanan->payment_status == 'failed') bg-danger @endif">
+                                                        {{ ucfirst($pemesanan->payment_status) }}
+                                                    </span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="d-flex justify-content-center flex-wrap gap-1">
+                                                        <a href="{{ route('invoice.show', $pemesanan->pesanan_id) }}"
+                                                            class="btn btn-outline-primary btn-lg px-2 py-2">
+                                                            <i class="fas fa-print"></i>
+                                                        </a>
+                                                        <form onsubmit="return confirm('Apakah Anda Yakin ?');"
+                                                            action="{{ route('pesanan.destroy', $pemesanan->pesanan_id) }}"
+                                                            method="POST">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit"
+                                                                class="btn btn-outline-danger btn-lg px-2 py-2">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
-                    </div><!-- End Team Member -->
+
+
+                    </div>
                 </div>
-
             </div>
 
-        </section><!-- /Team Section -->
+        </div>
 
     </main>
-
 
     <footer id="footer" class="footer">
 
@@ -112,13 +210,6 @@
             <p>© <span>Copyright</span> <strong class="px-1 sitename">TravelBanyuBancar</strong> <span>All Rights
                     Reserved</span>
             </p>
-            <div class="credits">
-                <!-- All the links in the footer should remain intact. -->
-                <!-- You can delete the links only if you've purchased the pro version. -->
-                <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-            </div>
         </div>
 
     </footer>

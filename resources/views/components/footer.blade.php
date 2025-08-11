@@ -34,7 +34,6 @@
 
             <div class="col-lg-4 col-md-12">
                 <h4>Ikuti Kami</h4>
-                <p>Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p>
                 <div class="social-links d-flex">
                     <a href=""><i class="bi bi-twitter-x"></i></a>
                     <a href=""><i class="bi bi-facebook"></i></a>
@@ -46,14 +45,14 @@
     </div>
 
     <div class="container text-center mt-4">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">TravelBanyuBancar</strong> <span>All Rights Reserved</span>
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">TravelBanyuBancar</strong> <span>All Rights Reserved</span></p>
     </div>
 </footer>   
 @endguest
 @auth
-<footer id="footer" class="footer py-4">
-    <div class="container text-center mt-4">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">TravelBanyuBancar</strong> <span>All Rights Reserved</span>
+<footer id="footer" class="footer mt-4">
+    <div class="container text-center">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">TravelBanyuBancar</strong> <span>All Rights Reserved</span></p>
     </div>
 </footer>
 @endauth

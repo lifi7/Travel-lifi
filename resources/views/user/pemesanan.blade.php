@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Starter Page - Arsha Bootstrap Template</title>
+  <title>Pemesanan</title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
@@ -42,188 +42,56 @@
     <x-header />
   </header>
 
-  <main class="main">
+  <main class="main pt-5">
 
     <!-- Page Title -->
     <div class="page-title" data-aos="fade">
       <div class="container">
         <nav class="breadcrumbs">
           <ol>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="{{route('home')}}">Home</a></li>
             <li class="current">Pemesanan</li>
           </ol>
         </nav>
         <h1>Pemesanan Tiket</h1>
       </div>
     </div><!-- End Page Title -->
+    <section id="team" class="team section">
 
-    <!-- Starter Section Section -->
-    <section id="starter-section" class="starter-section section">
-
-      <div class="container" data-aos="fade-up">
-        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-            <ol class="carousel-indicators">
-              <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-              <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-              <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-            </ol>
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img class="d-block w-100" src="assets/img/bg1.jpg" alt="First slide">
-              </div>
-              <div class="carousel-item">
-                <img class="d-block w-100" src="assets/img/bg1.jpg" alt="Second slide">
-              </div>
-              <div class="carousel-item">
-                <img class="d-block w-100" src="assets/img/bg1.jpg" alt="Third slide">
-              </div>
-            </div>
-          </div>
-      </div>
-
-    </section><!-- /Starter Section Section -->
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Travel</h2>
-        <p>Harga menyesuaikan dengan tujuan perjalanan anda</p>
-      </div><!-- End Section Title -->
 
       <div class="container">
 
-        <div class="row gy-4">
+          <div class="row gy-4">
 
-          <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-            <div class="pricing-item"  style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-              <h3>Tuban - Malang</h3>
-              <h4><sup>Rp</sup>150.000<span> / <del>200.000</del></span></h4>
-              <ul>
-                <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat, Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-              </ul>
-              <a href="{{ url('/form_travel') }}" class="buy-btn">Pesan</a>
-            </div>
-          </div><!-- End Pricing Item -->
+              <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                  <a href="{{ route('pemesanan_travel') }}" class="team-member d-flex align-items-start text-decoration-none text-dark">
+                      <div class="pic"><img src="assets/img/team/team-1.jpg?v=2" class="img-fluid"
+                              alt=""></div>
+                      <div class="member-info">
+                          <h4>Travel</h4>
+                          <p>Layanan travel kami menyediakan transportasi antar-jemput dengan armada yang nyaman,
+                              siap mengantar Anda dengan aman.</p>
+                      </div>
+                  </a>
+              </div><!-- End Team Member -->
 
-          <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-            <div class="pricing-item"  style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-              <h3>Lamongan - Malang</h3>
-              <h4><sup>Rp</sup>145.000<span> / <del>200.000</del></span></h4>
-              <ul>
-                <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat, Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-              </ul>
-              <a href="{{ url('/form_travel') }}" class="buy-btn">Pesan</a>
-            </div>
-          </div><!-- End Pricing Item -->
-
-          <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-            <div class="pricing-item"  style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-              <h3>Gresik - Malang</h3>
-              <h4><sup>Rp</sup>130.000<span> / <del>200.000</del></span></h4>
-              <ul>
-                <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat, Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-              </ul>
-              <a href="{{ url('/form_travel') }}" class="buy-btn">Pesan</a>
-            </div>
-          </div><!-- End Pricing Item -->
-
-          <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-            <div class="pricing-item"  style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-              <h3>Malang - Tujuan</h3>
-              <h4><sup>Rp</sup>130.000<span> / <del>200.000</del></span></h4>
-              <ul>
-                <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat, Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-              </ul>
-              <a href="{{ url('/form_travel') }}" class="buy-btn">Pesan</a>
-            </div>
-          </div><!-- End Pricing Item -->
-
-        </div>
+              <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                  <a class="team-member d-flex align-items-start text-decoration-none text-dark"
+                      href="{{ route('pemesanan_barang') }}" style="cursor: pointer;">
+                      <div class="pic"><img src="assets/img/team/team-2.jpg?v=2" class="img-fluid"
+                              alt=""></div>
+                      <div class="member-info">
+                          <h4>Kirim Paket/Barang</h4>
+                          <p>Kami juga melayani pengiriman paket. Layanan ini memastikan paket Anda sampai tujuan
+                              dengan cepat, aman, dan terpercaya.</p>
+                      </div>
+                  </a>
+              </div><!-- End Team Member -->
+          </div>
 
       </div>
 
-    </section><!-- /Pricing Section -->
-
-        <!-- Pricing Section -->
-        <section id="pricing" class="pricing section">
-
-            <!-- Section Title -->
-            <div class="container section-title" data-aos="fade-up">
-              <h2>Kirim Paket/Barang</h2>
-              <p>Harga menyesuaikan dengan berat dan jenis barang</p>
-            </div><!-- End Section Title -->
-      
-            <div class="container">
-      
-              <div class="row gy-4">
-      
-                <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-                  <div class="pricing-item"  style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-                    <h3>Tuban - Malang</h3>
-                    <h4><sup>Rp</sup>80.000<span> / <del>200.000</del></span></h4>
-                    <ul>
-                      <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                      <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat, Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                      <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-                    </ul>
-                    <a href="{{ url('/from_travel kirimbarang') }}" class="buy-btn">Pesan</a>
-                  </div>
-                </div><!-- End Pricing Item -->
-      
-                <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-                  <div class="pricing-item"  style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-                    <h3>Lamongan - Malang</h3>
-                    <h4><sup>Rp</sup>80.000<span> / <del>200.000</del></span></h4>
-                    <ul>
-                      <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                      <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat, Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                      <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-                    </ul>
-                    <a href="{{ url('/from_travel kirimbarang') }}" class="buy-btn">Pesan</a>
-                  </div>
-                </div><!-- End Pricing Item -->
-      
-                <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-                  <div class="pricing-item"  style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-                    <h3>Gresik - Malang</h3>
-                    <h4><sup>Rp</sup>80.000<span> / <del>200.000</del></span></h4>
-                    <ul>
-                      <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                      <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat, Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                      <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-                    </ul>
-                    <a href="{{ url('/from_travel kirimbarang') }}" class="buy-btn">Pesan</a>
-                  </div>
-                </div><!-- End Pricing Item -->
-      
-                <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-                  <div class="pricing-item"  style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-                    <h3>Malang - Tujuan</h3>
-                    <h4><sup>Rp</sup>80.000<span> / <del>200.000</del></span></h4>
-                    <ul>
-                      <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                      <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat, Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                      <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-                    </ul>
-                    <a href="{{ url('/from_travel kirimbarang') }}" class="buy-btn">Pesan</a>
-                  </div>
-                </div><!-- End Pricing Item -->
-      
-              </div>
-      
-            </div>
-      
-          </section><!-- /Pricing Section -->
+  </section>
 
   </main>
 
@@ -232,13 +100,6 @@
     <div class="container copyright text-center mt-4">
         <p>© <span>Copyright</span> <strong class="px-1 sitename">TravelBanyuBancar</strong> <span>All Rights Reserved</span>
         </p>
-        <div class="credits">
-            <!-- All the links in the footer should remain intact. -->
-            <!-- You can delete the links only if you've purchased the pro version. -->
-            <!-- Licensing infrom_travelation: https://bootstrapmade.com/license/ -->
-            <!-- Purchase the pro version with working PHP/AJAX contact from_travel: [buy-url] -->
-            Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-        </div>
     </div>
 
 </footer>

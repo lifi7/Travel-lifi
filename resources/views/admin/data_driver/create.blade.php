@@ -8,7 +8,7 @@
                 <div class="container-fluid">
                     <div class="row mb-2">
                         <div class="col-sm-6">
-                            <h1 class="m-0 text-bold fs-3">Tambah Jadwal</h1>
+                            <h1 class="m-0 text-bold fs-3">Tambah Driver</h1>
                         </div><!-- /.col -->
                     </div><!-- /.row -->
                 </div><!-- /.container-fluid -->
@@ -18,37 +18,37 @@
                     <div class="col-md-12">
                         <div class="card border-0 shadow-sm rounded">
                             <div class="card-body">
-                                <form action="" method="POST" enctype="multipart/form-data">
+                                <form action="{{route('drivers.store')}}" method="POST" enctype="multipart/form-data">
                                     @csrf
                                     <!-- Upload Gambar -->
                                     <div class="mb-3">
                                         <label class="form-label font-weight-bold">Foto</label>
-                                        <input type="file" name="images" class="form-control" multiple accept="image/*"
+                                        <input type="file" name="image" class="form-control" 
                                             required>
                                     </div>
         
-                                    <!-- Kota Tujuan  -->
+                                    <!-- Nama  -->
                                     <div class="mb-3">
-                                        <label class="form-label font-weight-bold">Kota Tujuan</label>
-                                        <input type="text" name="kota_tujuan" class="form-control"
-                                            placeholder="Masukkan nama kota tujuan" required>
+                                        <label class="form-label font-weight-bold">Nama</label>
+                                        <input type="text" name="name" class="form-control"
+                                            placeholder="Masukkan Nama Driver" required>
                                     </div>
         
-                                    <!-- Harga  -->
+                                    <!-- No Telepon  -->
                                     <div class="mb-3">
-                                        <label class="form-label font-weight-bold">Harga</label>
-                                        <input type="number" name="harga" class="form-control"
-                                            placeholder="Masukkan harga" required>
+                                        <label class="form-label font-weight-bold">No Telepon</label>
+                                        <input type="text" name="phone" class="form-control"
+                                            placeholder="Masukkan Nomor Telepon" required>
                                     </div>
-        
-                                    <!-- Deskripsi -->
+                                    <!-- No Lisensi  -->
                                     <div class="mb-3">
-                                        <label class="form-label font-weight-bold">Deskripsi</label>
-                                        <textarea id="editor" name="deskripsi" class="form-control" rows="4" placeholder="Masukkan deskripsi" required></textarea>
+                                        <label class="form-label font-weight-bold">No Lisensi</label>
+                                        <input type="text" name="nomor_lisensi" class="form-control"
+                                            placeholder="Masukkan Nomor Lisensi" required>
                                     </div>
         
                                     <!-- Tombol Submit -->
-                                    <button type="submit" class="btn bg-gradient-success text-white">Simpan Jadwal</button>
+                                    <button type="submit" class="btn bg-gradient-success text-white">Simpan</button>
                                     <button type="reset" class="btn bg-gradient-warning text-white">Reset</button>
                                 </form>
                             </div>

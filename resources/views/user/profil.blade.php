@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Starter Page - Arsha Bootstrap Template</title>
+    <title>Profil</title>
     <meta name="description" content="">
     <meta name="keywords" content="">
 
@@ -143,13 +143,13 @@
         <x-header />
     </header>
 
-    <main class="main">
+    <main class="main pt-5">
         <!-- Page Title -->
         <div class="page-title">
             <div class="container">
                 <nav class="breadcrumbs">
                     <ol>
-                        <li><a href="index.html">Home</a></li>
+                        <li><a href="{{route('home')}}">Home</a></li>
                         <li class="current">Profil</li>
                     </ol>
                 </nav>
@@ -158,25 +158,29 @@
         </div><!-- End Page Title -->
           <div class="profile-container">
               <div class="card">
-                  <img class="card-img-top" src="/assets/img/home-decor-2.jpg" alt="Card image cap">
+                  <img class="card-img-top" src="{{ asset('assets/img/bayubancar.jpg') }}" alt="Card image cap">
                   <div class="card-body little-profile text-center">
                       <div class="pro-img">
-                          <img src="{{ Auth::user()->img ? asset('storage/' . Auth::user()->img) : '/assets/img/default-profile.jpg' }}"
+                          <img src="{{ auth()->user()->img ? asset('storage/' . auth()->user()->img) : asset('assets/img/profile.jpg') }}"
                               alt="user">
                       </div>
-                      <h3 class="m-b-0">{{ Auth::user()->name }}</h3>
-                      <p>{{ Auth::user()->email }}</p>
-                      <div class="row text-center m-t-20">
-                          <div class="col-lg-4 col-md-4 m-t-20">
-                              <h3 class="m-b-0 font-light">10434</h3><small>Pesanan</small>
-                          </div>
-                          <div class="col-lg-4 col-md-4 m-t-20">
-                              <h3 class="m-b-0 font-light">434K</h3><small>Followers</small>
-                          </div>
-                          <div class="col-lg-4 col-md-4 m-t-20">
-                              <h3 class="m-b-0 font-light">5454</h3><small>Following</small>
-                          </div>
-                      </div>
+                      <h3 class="m-b-0">{{ $profile->name }}</h3>
+                      <p>{{ $profile->email }}</p>
+                      <div class="row text-center m-t-20 flex-column align-items-center">
+                        <div class="col-12 m-t-10">
+                            <h3 class="m-b-0 font-light">Alamat</h3>
+                            <p>{{$profile->address}}</p>
+                        </div>
+                        <div class="col-12 m-t-10">
+                            <h3 class="m-b-0 font-light">Nomor Telepon</h3>
+                            <p>{{$profile->phone}}</p>
+                        </div>
+                        <div class="col-12 m-t-10">
+                            <h3 class="m-b-0 font-light">Pesanan</h3>
+                            <p>{{ $profile->pesanan->count() }} Pesanan</p>
+                        </div>
+                    </div>
+                    
                       <div class="d-flex justify-content-center gap-2 mt-3">
                           <!-- Logout Button -->
                           <a href="{{ route('logout') }}" class="btn btn-outline-danger btn-md btn-rounded"
@@ -204,19 +208,29 @@
                               <button type="button" class="btn-close" data-bs-dismiss="modal"
                                   aria-label="Close"></button>
                           </div>
-                          <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
+                          <form action="{{ route('user.profile.update') }}" method="POST" enctype="multipart/form-data">
                               @csrf
                               @method('PUT')
                               <div class="modal-body">
                                   <div class="mb-3">
                                       <label for="name" class="form-label">Nama Lengkap</label>
                                       <input type="text" class="form-control" id="name" name="name"
-                                          value="{{ Auth::user()->name }}" required>
+                                          value="{{ auth()->user()->name }}" required>
                                   </div>
                                   <div class="mb-3">
                                       <label for="email" class="form-label">Email</label>
                                       <input type="email" class="form-control" id="email" name="email"
-                                          value="{{ Auth::user()->email }}" required>
+                                          value="{{ auth()->user()->email }}" required>
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="phone" class="form-label">No Telepon</label>
+                                      <input type="text" class="form-control" id="phone" name="phone"
+                                          value="{{ auth()->user()->phone }}" required>
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="address" class="form-label">Alamat</label>
+                                      <input type="text" class="form-control" id="address" name="address"
+                                          value="{{ auth()->user()->address }}" required>
                                   </div>
                                   <div class="mb-3">
                                       <label for="img" class="form-label">Foto Profil</label>
@@ -235,6 +249,17 @@
                   </div>
               </div>
         </div>
+    </main>
+    <footer id="footer" class="footer">
+
+        <div class="container copyright text-center mt-4">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">TravelBanyuBancar</strong> <span>All Rights
+                    Reserved</span>
+            </p>
+          
+        </div>
+
+    </footer>
     </section>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

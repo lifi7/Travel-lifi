@@ -15,8 +15,11 @@
 
   <link rel="apple-touch-icon" sizes="76x76" href="{{ asset('assets/img/apple-icon.png') }}">
   <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}">
+  <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
   
-  <title>@yield('title', 'Soft UI Dashboard 3 by Creative Tim')</title>
+  <title>Travel Banyu Bancar</title>
 
   <!-- Fonts and icons -->
   <link href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,800" rel="stylesheet" />
@@ -30,18 +33,26 @@
   <!-- Nepcha Analytics -->
   <script defer data-site="YOUR_DOMAIN_HERE" src="https://api.nepcha.com/js/nepcha-analytics.js"></script>
 </head>
-
+<style>
+  
+</style>
 <body class="g-sidenav-show bg-gray-100">
   @include('components.sidebar')
 
-  @yield('content')
-
+  <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg">
+    <div class="content">
+      @yield('content')
+    </div>
+    @include('components.footer')
+  </main>
   <!-- Core JS Files -->
   <script src="{{ asset('assets/js/core/popper.min.js') }}"></script>
   <script src="{{ asset('assets/js/core/bootstrap.min.js') }}"></script>
   <script src="{{ asset('assets/js/plugins/perfect-scrollbar.min.js') }}"></script>
   <script src="{{ asset('assets/js/plugins/smooth-scrollbar.min.js') }}"></script>
   <script src="{{ asset('assets/js/soft-ui-dashboard.min.js?v=1.1.0') }}"></script>
+ 
+  
 
   @yield('script')
 </body>

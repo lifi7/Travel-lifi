@@ -40,7 +40,7 @@
 
 <body class="index-page">
         
-    @include('components.header1')
+    @include('components.header')
 
     @yield('content')
     @include('components.footer')

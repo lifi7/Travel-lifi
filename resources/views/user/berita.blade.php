@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Starter Page - Arsha Bootstrap Template</title>
+    <title>Berita</title>
     <meta name="description" content="">
     <meta name="keywords" content="">
 
@@ -413,141 +413,43 @@
         <x-header />
     </header>
 
-    <main class="main">
+    <main class="main pt-5">
 
         <!-- Page Title -->
         <div class="page-title" data-aos="fade">
             <div class="container">
                 <nav class="breadcrumbs">
                     <ol>
-                        <li><a href="index.html">Home</a></li>
-                        <li class="current">Riwayat Pemesanan</li>
+                        <li><a href="{{route('home')}}">Home</a></li>
+                        <li class="current">Berita</li>
                     </ol>
                 </nav>
-                <h1>Pemesanan Tiket</h1>
+                <h1>Berita</h1>
             </div>
         </div><!-- End Page Title -->
 
         <!-- Team Section -->
-        <section id="team" class="team section">
-
-            <!-- Section Title -->
-            <div class="container section-title" data-aos="fade-up">
-                <h2>Berita</h2>
-                <p>Penjelasan
-                <p>
-            </div><!-- End Section Title -->
-
+        <section id="team" class="team section" style="margin-top: -5rem;">
             <div class="container">
                 <section class="light">
+                    @foreach ($beritas as $berita )
+                        
                     <article class="postcard light blue">
                         <a class="postcard__img_link" href="#">
-                            <img class="postcard__img" src="https://picsum.photos/1000/1000" alt="Image Title" />
+                            <img class="postcard__img" src="{{ asset('/storage/beritas/' . $berita->image) }}" alt="Image Title" />
                         </a>
                         <div class="postcard__text t-dark">
-                            <h1 class="postcard__title blue"><a href="#">Podcast Title</a></h1>
+                            <h1 class="postcard__title blue"><a href="#">{{$berita->judul}}</a></h1>
                             <div class="postcard__subtitle small">
                                 <time datetime="2020-05-25 12:00:00">
-                                    <i class="fas fa-calendar-alt mr-2"></i>Mon, May 25th 2020
+                                    <i class="fas fa-calendar-alt mr-2"></i>{{ \Carbon\Carbon::parse($berita->created_at)->translatedFormat('d F Y') }}
                                 </time>
                             </div>
                             <div class="postcard__bar"></div>
-                            <div class="postcard__preview-txt">Lorem ipsum dolor sit amet consectetur adipisicing
-                                elit. Eligendi, fugiat asperiores inventore beatae accusamus odit minima enim,
-                                commodi quia, doloribus eius! Ducimus nemo accusantium maiores velit corrupti
-                                tempora reiciendis molestiae repellat vero. Eveniet ipsam adipisci illo iusto
-                                quibusdam, sunt neque nulla unde ipsum dolores nobis enim quidem excepturi, illum
-                                quos!</div>
-                            <ul class="postcard__tagbox">
-                                <li class="tag__item"><i class="fas fa-tag mr-2"></i>Podcast</li>
-                                <li class="tag__item"><i class="fas fa-clock mr-2"></i>55 mins.</li>
-                                <li class="tag__item play blue">
-                                    <a href="#"><i class="fas fa-play mr-2"></i>Play Episode</a>
-                                </li>
-                            </ul>
+                            <div class="postcard__preview-txt">{!! nl2br(strip_tags($berita->isi, '<br><strong><em>')) !!}</div>
                         </div>
                     </article>
-                    <article class="postcard light red">
-                        <a class="postcard__img_link" href="#">
-                            <img class="postcard__img" src="https://picsum.photos/501/500" alt="Image Title" />
-                        </a>
-                        <div class="postcard__text t-dark">
-                            <h1 class="postcard__title red"><a href="#">Podcast Title</a></h1>
-                            <div class="postcard__subtitle small">
-                                <time datetime="2020-05-25 12:00:00">
-                                    <i class="fas fa-calendar-alt mr-2"></i>Mon, May 25th 2020
-                                </time>
-                            </div>
-                            <div class="postcard__bar"></div>
-                            <div class="postcard__preview-txt">Lorem ipsum dolor sit amet consectetur adipisicing
-                                elit. Eligendi, fugiat asperiores inventore beatae accusamus odit minima enim,
-                                commodi quia, doloribus eius! Ducimus nemo accusantium maiores velit corrupti
-                                tempora reiciendis molestiae repellat vero. Eveniet ipsam adipisci illo iusto
-                                quibusdam, sunt neque nulla unde ipsum dolores nobis enim quidem excepturi, illum
-                                quos!</div>
-                            <ul class="postcard__tagbox">
-                                <li class="tag__item"><i class="fas fa-tag mr-2"></i>Podcast</li>
-                                <li class="tag__item"><i class="fas fa-clock mr-2"></i>55 mins.</li>
-                                <li class="tag__item play red">
-                                    <a href="#"><i class="fas fa-play mr-2"></i>Play Episode</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="postcard light green">
-                        <a class="postcard__img_link" href="#">
-                            <img class="postcard__img" src="https://picsum.photos/500/501" alt="Image Title" />
-                        </a>
-                        <div class="postcard__text t-dark">
-                            <h1 class="postcard__title green"><a href="#">Podcast Title</a></h1>
-                            <div class="postcard__subtitle small">
-                                <time datetime="2020-05-25 12:00:00">
-                                    <i class="fas fa-calendar-alt mr-2"></i>Mon, May 25th 2020
-                                </time>
-                            </div>
-                            <div class="postcard__bar"></div>
-                            <div class="postcard__preview-txt">Lorem ipsum dolor sit amet consectetur adipisicing
-                                elit. Eligendi, fugiat asperiores inventore beatae accusamus odit minima enim,
-                                commodi quia, doloribus eius! Ducimus nemo accusantium maiores velit corrupti
-                                tempora reiciendis molestiae repellat vero. Eveniet ipsam adipisci illo iusto
-                                quibusdam, sunt neque nulla unde ipsum dolores nobis enim quidem excepturi, illum
-                                quos!</div>
-                            <ul class="postcard__tagbox">
-                                <li class="tag__item"><i class="fas fa-tag mr-2"></i>Podcast</li>
-                                <li class="tag__item"><i class="fas fa-clock mr-2"></i>55 mins.</li>
-                                <li class="tag__item play green">
-                                    <a href="#"><i class="fas fa-play mr-2"></i>Play Episode</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="postcard light yellow">
-                        <a class="postcard__img_link" href="#">
-                            <img class="postcard__img" src="https://picsum.photos/501/501" alt="Image Title" />
-                        </a>
-                        <div class="postcard__text t-dark">
-                            <h1 class="postcard__title yellow"><a href="#">Podcast Title</a></h1>
-                            <div class="postcard__subtitle small">
-                                <time datetime="2020-05-25 12:00:00">
-                                    <i class="fas fa-calendar-alt mr-2"></i>Mon, May 25th 2020
-                                </time>
-                            </div>
-                            <div class="postcard__bar"></div>
-                            <div class="postcard__preview-txt">Lorem ipsum dolor sit amet consectetur adipisicing
-                                elit. Eligendi, fugiat asperiores inventore beatae accusamus odit minima enim,
-                                commodi quia, doloribus eius! Ducimus nemo accusantium maiores velit corrupti
-                                tempora reiciendis molestiae repellat vero. Eveniet ipsam adipisci illo iusto
-                                quibusdam, sunt neque nulla unde ipsum dolores nobis enim quidem excepturi, illum
-                                quos!</div>
-                            <ul class="postcard__tagbox">
-                                <li class="tag__item"><i class="fas fa-tag mr-2"></i>Podcast</li>
-                                <li class="tag__item"><i class="fas fa-clock mr-2"></i>55 mins.</li>
-                                <li class="tag__item play yellow">
-                                    <a href="#"><i class="fas fa-play mr-2"></i>Play Episode</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </article>
+                    @endforeach
                 </section>
             </div>
 
@@ -562,13 +464,7 @@
             <p>© <span>Copyright</span> <strong class="px-1 sitename">TravelBanyuBancar</strong> <span>All Rights
                     Reserved</span>
             </p>
-            <div class="credits">
-                <!-- All the links in the footer should remain intact. -->
-                <!-- You can delete the links only if you've purchased the pro version. -->
-                <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-            </div>
+          
         </div>
 
     </footer>

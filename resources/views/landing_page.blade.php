@@ -3,7 +3,7 @@
     <main class="main">
 
         <!-- Hero Section -->
-        <section id="hero" class="hero section dark-background">
+        <section id="hero" class="hero section dark-background min-vh-100">
 
             <div class="container">
                 <div class="row gy-4">
@@ -12,7 +12,13 @@
                         <p>Bersama Banyu Bancar, perjalanan bukan sekadar perjalanan ini tentang kenyamanan dan kepercayaan
                         </p>
                         <div class="d-flex">
+                            @guest
+                                
                             <a href="{{ route('login') }}" class="btn-get-started">Pesan Sekarang</a>
+                            @endguest
+                            @auth
+                                <a href="{{ route('pemesanan') }}" class="btn-get-started">Pesan Sekarang</a>
+                            @endauth
                         </div>
                     </div>
                     <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="200">
@@ -22,35 +28,30 @@
             </div>
         </section><!-- /Hero Section -->
         <!-- About Section -->
-        <section id="about" class="about section">
-            <!-- Section Title -->
-            <div class="container section-title" data-aos="fade-up">
-                <h2>Tentang Kami</h2>
-            </div><!-- End Section Title -->
-            <div class="container">
+        @guest
+            <section id="about" class="about section">
+                <!-- Section Title -->
+                <div class="container section-title" data-aos="fade-up">
+                    <h2>Tentang Kami</h2>
+                </div><!-- End Section Title -->
+                <div class="container">
 
-                <div class="row gy-4">
+                    <div class="row gy-4">
 
-                    <div class="col-lg-6 content text-center" data-aos="fade-up" data-aos-delay="100">
-                        <img src="assets/img/logo3.png" alt="Tentang Banyu Bancar" class="img-fluid">
-                    </div>
+                        <div class="col-lg-6 content text-center" data-aos="fade-up" data-aos-delay="100">
+                            <img src="{{ asset('/storage/abouts/' . $abouts->image) }}" alt="Tentang Banyu Bancar"
+                                class="img-fluid">
+                        </div>
 
-                    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-                        <p> Banyu Bancar, di bawah naungan PT Banyu Bancar Nusantara, telah menjadi pilihan utama dalam
-                            layanan travel dan transportasi
-                            sejak 2014. Dengan pengalaman lebih dari satu dekade, kami berkomitmen memberikan layanan antar
-                            jemput langsung sesuai alamat
-                            yang nyaman, efisien, dan tepat waktu. Kami melayani rute <strong>Malang – Gresik – Lamongan –
-                                Tuban (PP)</strong> dengan armada
-                            Toyota Hiace dan Innova Reborn yang selalu prima, didukung sopir berpengalaman untuk memastikan
-                            perjalanan yang aman
-                            dan menyenangkan. </p>
+                        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                            <p>{!! nl2br(strip_tags($abouts->description, '<br><strong><em>')) !!} </p>
+                        </div>
+
                     </div>
 
                 </div>
-
-            </div>
-        </section><!-- /About Section -->
+            </section><!-- /About Section -->
+        @endguest
 
         <!-- Services Section -->
         <section id="services" class="services section light-background">
@@ -64,49 +65,21 @@
             <div class="container">
 
                 <div class="row gy-4">
-
-                    <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
-                        <div class="service-item position-relative">
-                            <div class="icon"><i class="bi bi-search icon"></i></div>
-                            <h4><a href="" class="stretched-link">1.Temukan Perjalanan yang Sesuai</a></h4>
-                            <p>Telusuri jadwal perjalanan yang tersedia melalui menu “Jadwal Perjalanan”.
-                                Pastikan tanggal dan rute yang sesuai kebutuhan Anda tersedia.</p>
+                    @foreach ($caras as $cara)
+                        <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
+                            <div class="service-item position-relative">
+                                <div class="icon"><i class="{{ $cara->icon }}"></i></div>
+                                <h4><a href="" class="stretched-link">{{ $cara->judul }}</a></h4>
+                                <p>{!! nl2br(strip_tags($cara->isi, '<br><strong><em>')) !!}</p>
+                            </div>
                         </div>
-                    </div><!-- End Service Item -->
+                    @endforeach
 
-                    <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
-                        <div class="service-item position-relative">
-                            <div class="icon"><i class="bi bi-pencil-square icon"></i></div>
-                            <h4><a href="" class="stretched-link">2. Isi Formulir Pemesanan dengan Data yang
-                                    Benar</a></h4>
-                            <p>Lengkapi formulir pemesanan dengan data yang akuratdan pastikan semua informasi yang diinput
-                                sudah benar sebelum melanjutkan.</p>
-                        </div>
-                    </div><!-- End Service Item -->
-
-                    <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
-                        <div class="service-item position-relative">
-                            <div class="icon"><i class="bi bi-upload icon"></i></div>
-                            <h4><a href="" class="stretched-link">3. Lakukan Pembayaran dan Konfirmasi</a></h4>
-                            <p>Setelah memilih perjalanan, lakukan pembayaran. Unggah bukti transfer
-                                sebagai konfirmasi agar proses verifikasi berjalan lebih cepat.</p>
-                        </div>
-                    </div><!-- End Service Item -->
-
-                    <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="400">
-                        <div class="service-item position-relative">
-                            <div class="icon"><i class="bi bi-printer icon"></i></div>
-                            <h4><a href="" class="stretched-link">4. Cetak Tiket dan Bersiap untuk Berangkat</a></h4>
-                            <p>Setelah pembayaran diverifikasi, tiket akan tersedia dan siap untuk dicetak dan pastikan
-                                Anda membawa tiket pada hari keberangkatan.</p>
-                        </div>
-                    </div><!-- End Service Item -->
 
                 </div>
 
             </div>
-        </section><!-- /Services Section -->
-
+        </section>
         <!-- Layanan Section -->
         <section id="team" class="team section">
 
@@ -162,63 +135,60 @@
 
                 <div class="row gy-4">
 
-                    <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-                        <div class="pricing-item"
-                            style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-                            <h3>Tuban - Malang</h3>
-                            <h4><sup>Rp</sup>150.000<span> / <del>200.000</del></span></h4>
-                            <ul>
-                                <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                                <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat,
-                                        Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                                <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-                            </ul>
-                            <a href="{{ url('/sign-in') }}" class="buy-btn">Booking</a>
-                        </div>
-                    </div><!-- End Pricing Item -->
+                    @foreach ($groupedRutes as $key => $group)
+                        @php
+                            // Ambil satu data untuk menampilkan harga dan deskripsi
+                            $first = $group->first();
+                            $jam = $group
+                                ->pluck('waktu')
+                                ->map(function ($w) {
+                                    return \Carbon\Carbon::parse($w)->format('H:i');
+                                })
+                                ->join(' & ');
 
-                    <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-                        <div class="pricing-item"
-                            style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-                            <h3>Lamongan - Malang</h3>
-                            <h4><sup>Rp</sup>145.000<span> / <del>200.000</del></span></h4>
-                            <ul>
-                                <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                                <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat,
-                                        Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                                <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-                            </ul>
-                            <a href="{{ url('/sign-in') }}" class="buy-btn">Booking</a>
-                        </div>
-                    </div><!-- End Pricing Item -->
+                        @endphp
 
-                    <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
-                        <div class="pricing-item"
-                            style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
-                            <h3>Gresik - Malang</h3>
-                            <h4><sup>Rp</sup>130.000<span> / <del>200.000</del></span></h4>
-                            <ul>
-                                <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
-                                <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat,
-                                        Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
-                                <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
-                            </ul>
-                            <a href="{{ url('/sign-in') }}" class="buy-btn">Booking</a>
+                        <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="pricing-item"
+                                style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;">
+                                <h3>{{ $first->keberangkatan }} - {{ $first->tujuan }}</h3>
+                                <h4>
+                                    <sup>Rp</sup>{{ number_format($first->harga, 0, ',', '.') }}
+                                </h4>
+                                <ul>
+                                    <li><i class="bi bi-check"></i>
+                                        <span>Pemberangkatan pukul {{ $jam }} WIB</span>
+                                    </li>
+                                    <li><i class="bi bi-check"></i>
+                                        <span>{!! nl2br(strip_tags($first->deskripsi, '<br><strong><em>')) !!}</span>
+                                    </li>
+                                    <li><i class="bi bi-check"></i>
+                                        <span>Kapasitas Armada 8-12 penumpang</span>
+                                    </li>
+                                </ul>
+                                @guest
+                                    <a href="{{ route('login') }}" class="buy-btn">Pesan</a>
+                                @endguest
+                                @auth
+                                    <a href="{{ route('pemesanan') }}" class="buy-btn">Pesan</a>
+                                @endauth
+                                
+                            </div>
                         </div>
-                    </div><!-- End Pricing Item -->
+                    @endforeach
 
                     <div class="col-xl-3 col-md-6 d-flex" data-aos="zoom-in" data-aos-delay="100">
                         <div class="pricing-item"
                             style="background: linear-gradient(rgba(255, 255, 255, 1), rgba(124, 126, 209, 0.7)),url('assets/img/jadwal-bg.jpeg'); background-size: cover; background-position: center;"">
                             <h3>Malang - Tujuan</h3>
-                            <h4><sup>Rp</sup>130.000<span> / <del>200.000</del></span></h4>
+                            <h4><sup>Rp</sup>130.000<span></h4>
                             <ul>
                                 <li><i class="bi bi-check"></i> <span>Pemberangkatan pukul 07:00 - 08:00 WIB</span></li>
                                 <li><i class="bi bi-check"></i> <span>Penjemputan area Malang yaitu Rampal, Sulfat,
                                         Sawojajar, Suhat, Pakis, Wendit, Arjosari</span></li>
                                 <li><i class="bi bi-check"></i> <span>Kapasitas Armada 8-12 penumpang</span></li>
                             </ul>
-                            <a href="{{ url('/sign-in') }}" class="buy-btn">Booking</a>
+                            <a href="{{ route('login') }}" class="buy-btn">Pesan</a>
                         </div>
                     </div><!-- End Pricing Item -->
 
@@ -245,70 +215,18 @@
                     <div class="col-lg-10">
 
                         <div class="faq-container">
-
-                            <div class="faq-item faq-active" data-aos="fade-up" data-aos-delay="200">
-                                <i class="faq-icon bi bi-question-circle"></i>
-                                <h3>Apa saja rute perjalanan yang dilayani oleh Banyu Bancar?</h3>
-                                <div class="faq-content">
-                                    <p>Kami melayani rute perjalanan Malang – Gresik – Lamongan – Tuban (PP) dengan layanan
-                                        antar jemput langsung sesuai alamat.
-                                    <p>
-                                </div>
-                                <i class="faq-toggle bi bi-chevron-right"></i>
-                            </div><!-- End Faq item-->
-
-                            <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
-                                <i class="faq-icon bi bi-question-circle"></i>
-                                <h3>Jenis kendaraan apa yang digunakan untuk perjalanan?</h3>
-                                <div class="faq-content">
-                                    <p>Kami menggunakan armada yang nyaman dan berkualitas, yaitu Toyota Hiace dan Innova
-                                        Reborn, yang selalu dalam kondisi prima
-                                        untuk memastikan perjalanan yang aman dan menyenangkan.</p>
-                                </div>
-                                <i class="faq-toggle bi bi-chevron-right"></i>
-                            </div><!-- End Faq item-->
-
-                            <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
-                                <i class="faq-icon bi bi-question-circle"></i>
-                                <h3>Bagaimana cara melakukan pemesanan tiket?</h3>
-                                <div class="faq-content">
-                                    <p>Anda dapat memesan tiket melalui website kami atau langsung menghubungi layanan
-                                        pelanggan. Cukup isi formulir
-                                        pemesanan, unggah bukti transfer, dan konfirmasi pemesanan. Setelah pembayaran
-                                        diverifikasi, tiket dapat dicetak.
-                                    </p>
-                                </div>
-                                <i class="faq-toggle bi bi-chevron-right"></i>
-                            </div><!-- End Faq item-->
-
-                            <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
-                                <i class="faq-icon bi bi-question-circle"></i>
-                                <h3>Apakah ada batasan jumlah bagasi yang diperbolehkan?<h3>
-                                        <div class="faq-content">
-                                            <p>Setiap penumpang diperbolehkan membawa bagasi dengan ukuran dan berat yang
-                                                wajar. Jika melebihi batas wajar,
-                                                akan dikenakan biaya tambahan. Untuk informasi lebih lanjut mengenai batasan
-                                                bagasi dan biaya tambahan,
-                                                silakan menghubungi pihak travel.</p>
-                                        </div>
-                                        <i class="faq-toggle bi bi-chevron-right"></i>
-                            </div><!-- End Faq item-->
-
-                            <div class="faq-item" data-aos="fade-up" data-aos-delay="600">
-                                <i class="faq-icon bi bi-question-circle"></i>
-                                <h3>Apakah tersedia layanan perjalanan di luar rute utama?</h3>
-                                <div class="faq-content">
-                                    <p>Saat ini, kami hanya melayani rute utama Malang – Gresik – Lamongan – Tuban (PP).
-                                        Namun, untuk kebutuhan perjalanan
-                                        khusus atau charter, Anda dapat menghubungi pihak travel untuk informasi lebih
-                                        lanjut mengenai ketersediaan
-                                        dan tarif layanan tambahan.
-                                    </p>
-                                </div>
-                                <i class="faq-toggle bi bi-chevron-right"></i>
-                            </div><!-- End Faq item-->
-
+                            @foreach ($faqs as $index => $faq)
+                                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                                    <i class="faq-icon bi bi-question-circle"></i>
+                                    <h3>{{ $faq->pertanyaan }}</h3>
+                                    <div class="faq-content">
+                                        <p>{!! nl2br(strip_tags($faq->jawaban, '<br><strong><em>')) !!}</p>
+                                    </div>
+                                    <i class="faq-toggle bi bi-chevron-right"></i>
+                                </div><!-- End Faq item-->
+                            @endforeach
                         </div>
+                        
 
                     </div>
 
@@ -316,7 +234,7 @@
 
             </div>
 
-        </section><!-- /Faq 2 Section -->
+        </section>
 
         <!-- Call To Action Section -->
         <section id="call-to-action" class="call-to-action section dark-background">
@@ -335,9 +253,7 @@
                     </div>
                 </div>
             </div>
-        </section><!-- Call To Action Section>
-
-    <x-footer />
+        </section>
 
     </main>
 @endsection

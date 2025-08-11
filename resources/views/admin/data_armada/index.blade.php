@@ -10,139 +10,83 @@
               <div class="card mb-4">
                 <div class="card-header pb-0 d-flex justify-content-between align-items-center">
                   <h6>Data Armada</h6>
-                  <a class="btn bg-gradient-warning mb-0" href="">
+                  <a class="btn bg-gradient-warning mb-0" href="{{ route('armadas.create') }}">
                     <i class="fas fa-plus"></i>&nbsp;&nbsp;Tambah Armada
-                  </a>              
+                </a>            
                 </div>
                 <div class="card-body px-0 pt-0 pb-2">
                   <div class="table-responsive p-0">
                     <table class="table align-items-center mb-0">
                       <thead>
                         <tr>
-                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Foto</th>
-                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Nama Armada</th>
-                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Jenis & Tahun</th>
-                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Plat Nomor</th>
-                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Jumlah Kursi</th>
-                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status Armada</th>
+                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Foto</th>
+                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Nama Armada</th>
+                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Jenis & Tahun</th>
+                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Plat Nomor</th>
+                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Jumlah Kursi</th>
+                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Status Armada</th>
+                          <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Aksi</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td>
-                            <div class="d-flex px-2 py-1">
-                              <div>
-                                <img src="../assets/img/team-3.jpg" class="avatar avatar-sm me-3" alt="foto-armada">
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <h6 class="mb-0 text-sm">LUX Express</h6>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">Toyota Hiace 2014</p>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">N 1234 AB</p>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">12 Kursi</p>
-                          </td>
-                          <td>
-                            <span class="badge bg-gradient-success">Tersedia</span>
-                          </td>
-                        </tr>
-          
-                        <tr>
-                          <td>
-                            <div class="d-flex px-2 py-1">
-                              <div>
-                                <img src="../assets/img/team-4.jpg" class="avatar avatar-sm me-3" alt="foto-armada">
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <h6 class="mb-0 text-sm">Travel Surya</h6>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">Isuzu Elf 2016</p>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">L 5678 CD</p>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">14 Kursi</p>
-                          </td>
-                          <td>
-                            <span class="badge bg-gradient-warning">Dalam Perjalanan</span>
-                          </td>
-                        </tr>
-          
-                        <tr>
-                          <td>
-                            <div class="d-flex px-2 py-1">
-                              <div>
-                                <img src="../assets/img/team-3.jpg" class="avatar avatar-sm me-3" alt="foto-armada">
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <h6 class="mb-0 text-sm">Bintang Timur</h6>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">Suzuki APV 2015</p>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">AG 9012 EF</p>
-                          </td>
-                          <td>
-                            <p class="text-xs text-secondary mb-0">8 Kursi</p>
-                          </td>
-                          <td>
-                            <span class="badge bg-gradient-danger">Dalam Perbaikan</span>
-                          </td>
-                        </tr>
-                      </tbody>
+                        @forelse ($armadas as $armada)
+                            <tr>
+                                  <td class="text-center">
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <img src="{{ asset('/storage/armadas/' . $armada->image) }}" class="avatar avatar-sm" alt="foto-armada">
+                                    </div>
+                                </td>  
+                                <td class="text-center">
+                                    <h6 class="mb-0 text-sm">{{ $armada->nama_armada }}</h6>
+                                </td>
+                                <td class="text-center">
+                                    <p class="text-xs text-secondary mb-0">{{ $armada->jenis_tahun }}</p>
+                                </td>
+                                <td class="text-center">
+                                    <p class="text-xs text-secondary mb-0">{{ $armada->plat_nomor }}</p>
+                                </td>
+                                <td class="text-center">
+                                    <p class="text-xs text-secondary mb-0">{{ $armada->jumlah_kursi }}</p>
+                                </td>
+                                <td class="text-center">
+                                    <span
+                                        class="badge 
+                                        @if ($armada->status == 'Dalam Perjalanan') bg-warning
+                                        @elseif($armada->status == 'Tersedia') bg-success
+                                        @elseif($armada->status == 'Dalam Perbaikan') bg-danger @endif">
+                                        {{ ucfirst($armada->status) }}
+                                    </span>
+                                </td>
+                                <td class="text-center text-sm">
+                                    <a href="{{route('armadas.show',$armada->id)}}" class="btn btn-outline-success me-1">
+                                        <i class="fas fa-eye fs-5"></i>
+                                    </a>
+                                    <a href="{{route('armadas.edit',$armada->id)}}"
+                                      class="btn btn-outline-info me-1">
+                                      <i class="fas fa-pencil-alt fs-5"></i>
+                                  </a>
+                                    <form onsubmit="return confirm('Apakah Anda Yakin ?');" action="{{route('armadas.destroy',$armada->id)}}" method="POST" style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-outline-danger">
+                                            <i class="fas fa-trash fs-5"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="text-center text-danger">Data Armada belum tersedia.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                    
                     </table>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          
-
-      <footer class="footer pt-3  ">
-        <div class="container-fluid">
-          <div class="row align-items-center justify-content-lg-between">
-            <div class="col-lg-6 mb-lg-0 mb-4">
-              <div class="copyright text-center text-sm text-muted text-lg-start">
-                © <script>
-                  document.write(new Date().getFullYear())
-                </script>,
-                made with <i class="fa fa-heart"></i> by
-                <a href="https://www.creative-tim.com" class="font-weight-bold" target="_blank">Creative Tim</a>
-                for a better web.
-              </div>
-            </div>
-            <div class="col-lg-6">
-              <ul class="nav nav-footer justify-content-center justify-content-lg-end">
-                <li class="nav-item">
-                  <a href="https://www.creative-tim.com" class="nav-link text-muted" target="_blank">Creative Tim</a>
-                </li>
-                <li class="nav-item">
-                  <a href="https://www.creative-tim.com/presentation" class="nav-link text-muted" target="_blank">About Us</a>
-                </li>
-                <li class="nav-item">
-                  <a href="https://www.creative-tim.com/blog" class="nav-link text-muted" target="_blank">Blog</a>
-                </li>
-                <li class="nav-item">
-                  <a href="https://www.creative-tim.com/license" class="nav-link pe-0 text-muted" target="_blank">License</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   </main>
   @endsection
@@ -164,5 +108,25 @@
   <script async defer src="https://buttons.github.io/buttons.js"></script>
   <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
   <script src="../assets/js/soft-ui-dashboard.min.js?v=1.1.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (session('success'))
+            Swal.fire({
+                icon: "success",
+                title: "BERHASIL",
+                text: "{{ session('success') }}",
+                showConfirmButton: false,
+                timer: 2000
+            });
+        @elseif (session('error'))
+            Swal.fire({
+                icon: "error",
+                title: "GAGAL!",
+                text: "{{ session('error') }}",
+                showConfirmButton: false,
+                timer: 2000
+            });
+        @endif
+    </script>
   @endsection
   

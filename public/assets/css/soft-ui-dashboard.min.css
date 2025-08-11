@@ -4,6 +4,7 @@
  * Copyright 2011-2024 The Bootstrap Authors
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
+ 
 :root,
 [data-bs-theme="light"] {
     --bs-blue: #0ea5e9;
@@ -2881,6 +2882,7 @@ textarea.form-control-sm {
     font-size: 0.875rem;
     border-radius: 0.5rem;
 }
+
 .input-group-sm > .btn,
 .input-group-sm > .form-control,
 .input-group-sm > .form-select,
@@ -9509,7 +9511,7 @@ fieldset:disabled .btn {
     --bs-link-underline-opacity: 1;
 }
 .bg-primary {
-    background-color: #f97316 !important;
+    background-color: #198754 !important;
 }
 .bg-secondary {
     background-color: #71717a !important;
@@ -21542,6 +21544,7 @@ p {
     line-height: 1.625;
     font-weight: 400;
 }
+
 .text-sans-serif {
     font-family: Inter !important;
 }
